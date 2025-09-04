@@ -68,5 +68,26 @@ namespace ElScooter.DataAccess
 			  .OrderByDescending(u => u.Trips!.Count)
 			  .FirstOrDefault();
 		}
+
+		public void RebuildDatabase()
+		{
+			
+
+			// Deletes the entire database:
+			_db.Database.EnsureDeleted();
+			_db.Database.Migrate();
+			
+		}
+
+		public void ClearDatabase()
+		{
+			
+
+			_db.Scooter.ExecuteDelete();
+			_db.User.ExecuteDelete();
+			_db.Trip.ExecuteDelete();
+
+			_db.SaveChanges();
+		}
 	}
 }
